@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optir-py"
+version = "0.1.0"
+description = "Translation initiation region optimizer for E. coli expression (OpTIR reimplementation)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "OpTIR-Py Contributors"}]
+keywords = ["OpTIR", "TIR", "E.coli", "protein expression", "mRNA secondary structure", "deltaG"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "PySide6>=6.5",
+    "tqdm>=4.65",
+    "click>=8.1",
+    "seqfold>=0.7",
+]
+
+[project.optional-dependencies]
+vienna = ["ViennaRNA>=2.5"]
+dev = ["pytest", "black", "ruff"]
+
+[project.scripts]
+optir = "optir.cli:main"
+optir-gui = "optir.gui.main_window:launch"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
